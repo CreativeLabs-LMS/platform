@@ -1,0 +1,214 @@
+.pupil-home {}
+
+/* Header */
+.pupil-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 36px;
+  gap: 16px;
+}
+
+.pupil-greeting {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.pupil-greeting h1 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.pupil-subtitle {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.signout-btn {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  padding: 8px 16px;
+  min-height: 40px;
+}
+
+/* Quick action cards */
+.quick-actions {
+  margin-bottom: 40px;
+}
+
+.action-card {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.action-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  opacity: 0.07;
+  transform: translate(20px, -20px);
+}
+
+.action-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.action-card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mtc-icon { background: linear-gradient(135deg,#fef3c7,#fde68a); color: #b45309; }
+.practice-icon { background: var(--color-primary-light); color: var(--color-primary); }
+.progress-icon { background: #fef3c7; color: #d97706; }
+
+.action-card-body { flex: 1; }
+
+.action-card-body h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+  color: var(--color-text);
+}
+
+.action-card-body p {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.action-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  margin-top: 4px;
+}
+
+.mtc-card .action-cta { color: #b45309; }
+
+/* Subjects */
+.subjects-heading {
+  margin-bottom: 20px;
+}
+
+.subjects-loading {
+  margin-top: 8px;
+}
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.skeleton-card {
+  height: 180px;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, #f4f4f5 25%, #e4e4e7 50%, #f4f4f5 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.subjects-grid {
+  align-items: stretch;
+}
+
+.subject-card {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 4px solid var(--strand-color, var(--color-primary));
+  background: var(--color-surface);
+  transition: transform 0.2s, box-shadow 0.2s;
+  height: 100%;
+}
+
+.subject-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.subject-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--strand-gradient, var(--color-primary-light));
+  color: var(--strand-color, var(--color-primary));
+}
+
+.subject-card h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.subject-topics {
+  list-style: none;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  line-height: 1.4;
+}
+
+.subject-topics li::before {
+  content: '· ';
+  color: var(--strand-color, var(--color-primary));
+}
+
+.subject-more {
+  color: var(--strand-color, var(--color-primary));
+  font-weight: 600;
+}
+
+.subject-more::before {
+  content: '';
+}
+
+.subject-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--strand-color, var(--color-primary));
+  margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+  .pupil-greeting h1 { font-size: 1.35rem; }
+  .quick-actions { margin-bottom: 32px; }
+}

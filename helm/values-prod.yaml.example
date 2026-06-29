@@ -1,0 +1,21 @@
+# Production overrides — copy to values-prod.yaml (gitignored) and fill in secrets.
+#   cp helm/values-prod.yaml.example helm/values-prod.yaml
+#
+# Build/push: make push REGISTRY_PUSH=your-registry:32000
+# Deploy:     make helm-install
+
+imageRegistry: localhost:32000
+imageTag: "5.0.0"
+imagePullPolicy: Always
+
+backend:
+  corsOrigin: "https://lms.creativelabs.app"
+
+ingress:
+  enabled: true
+  className: nginx
+  host: lms.creativelabs.app
+
+secrets:
+  jwtSecret: "CHANGE-ME-generate-with-openssl-rand-base64-48"
+  postgresPassword: "CHANGE-ME-generate-with-openssl-rand-base64-24"

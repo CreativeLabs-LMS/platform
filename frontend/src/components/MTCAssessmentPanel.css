@@ -1,0 +1,77 @@
+.mtc-assessment {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.mtc-assessment h2 {
+  margin-bottom: 8px;
+  color: var(--color-primary-dark);
+}
+
+.mtc-assessment-summary {
+  font-size: 1.05rem;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+.mtc-assessment-overall {
+  color: var(--color-text-muted);
+  margin-bottom: 16px;
+}
+
+.mtc-assessment-block {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.mtc-assessment-block h3 {
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  color: var(--color-primary-dark);
+}
+
+.mtc-assessment-block ul,
+.recommendations-list,
+.practice-plan-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.mtc-assessment-block li {
+  margin-bottom: 6px;
+  color: var(--color-text-muted);
+}
+
+.pattern-high { color: #b91c1c; font-weight: 600; }
+.pattern-medium { color: #b45309; }
+.pattern-low { color: var(--color-text-muted); }
+
+.weak-facts-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.weak-fact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #991b1b;
+}
+
+.weak-fact-chip em {
+  font-style: normal;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.practice-plan-list li {
+  margin-bottom: 8px;
+}

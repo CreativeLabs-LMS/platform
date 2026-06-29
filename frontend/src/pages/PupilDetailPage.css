@@ -1,0 +1,85 @@
+.pupil-detail {}
+
+.mtc-teacher-section { margin-bottom: 20px; }
+
+.back-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.pupil-detail-header {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pupil-detail-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pupil-detail-header h1 { font-size: 1.4rem; font-weight: 800; }
+
+.pupil-detail-header p {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  margin-top: 3px;
+}
+
+/* Section header row */
+.section-header-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-header-row h2 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  flex: 1;
+}
+
+/* Skill matrix table */
+.skill-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.skill-matrix th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  background: var(--color-border-soft);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.skill-matrix td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.skill-matrix tr:last-child td { border-bottom: none; }
+.skill-matrix tr:hover td { background: var(--color-bg); }
+
+.print-btn {
+  margin-top: 20px;
+}
+
+@media print {
+  .back-link, .print-btn { display: none; }
+}

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+.DS_Store
+backend/server
+frontend/dist/
+screens/
+
+# Production secrets — copy from helm/values-prod.yaml.example
+helm/values-prod.yaml
+helm/values-prod.yml

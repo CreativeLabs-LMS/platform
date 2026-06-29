@@ -1,0 +1,64 @@
+global:
+  schoolName: "Maple Grove Demo School"
+  airGapped: false
+
+imageRegistry: ""
+imageTag: "5.0.0"
+imagePullPolicy: IfNotPresent
+
+backend:
+  replicaCount: 2
+  repository: maths-lms-backend
+  port: 8080
+  corsOrigin: "http://localhost:5173"
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPU: 70
+  resources:
+    requests:
+      memory: "256Mi"
+      cpu: "250m"
+    limits:
+      memory: "512Mi"
+      cpu: "500m"
+
+frontend:
+  replicaCount: 2
+  repository: maths-lms-frontend
+  port: 80
+
+platformAdmin:
+  enabled: true
+  replicaCount: 1
+  repository: maths-lms-platform-admin
+
+postgresql:
+  enabled: true
+  image: postgres:16.14-alpine
+  database: maths_lms
+  username: maths
+  # Use a subdir of the PVC mount — avoids initdb failure when the volume root contains lost+found
+  dataDir: /var/lib/postgresql/data/pgdata
+  persistence:
+    enabled: true
+    size: 20Gi
+
+redis:
+  enabled: true
+  image: redis:7-alpine
+  persistence:
+    enabled: false
+
+ingress:
+  enabled: true
+  className: nginx
+  host: maths.school.local
+
+secrets:
+  jwtSecret: change-me-in-production-min-32-characters
+  postgresPassword: change-me-in-production
+
+migrations:
+  enabled: true

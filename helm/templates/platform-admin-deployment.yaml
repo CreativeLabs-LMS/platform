@@ -1,0 +1,44 @@
+{{- if .Values.platformAdmin.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-platform-admin
+  labels:
+    app.kubernetes.io/component: platform-admin
+spec:
+  replicas: {{ .Values.platformAdmin.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-platform-admin
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-platform-admin
+    spec:
+      containers:
+        - name: platform-admin
+          image: {{ include "maths-platform.image" (dict "root" . "repository" .Values.platformAdmin.repository) }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          env:
+            - name: BACKEND_HOST
+              value: {{ .Release.Name }}-backend
+            - name: BACKEND_PORT
+              value: {{ .Values.backend.port | quote }}
+          ports:
+            - containerPort: 80
+---
+# ClusterIP only — NOT on public ingress. Access via kubectl port-forward or internal network.
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-platform-admin
+  labels:
+    app.kubernetes.io/component: platform-admin
+spec:
+  type: ClusterIP
+  selector:
+    app: {{ .Release.Name }}-platform-admin
+  ports:
+    - port: 80
+      targetPort: 80
+{{- end }}
